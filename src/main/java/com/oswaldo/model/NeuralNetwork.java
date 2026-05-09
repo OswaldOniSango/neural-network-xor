@@ -1,6 +1,10 @@
 package com.oswaldo.model;
 
-public class NeuralNetwork {
+import java.io.Serializable;
+
+public class NeuralNetwork implements Serializable {
+
+    private static final long serialVersionUID = 1L;
     int inputSize;
     int hiddenSize;
     int outputSize;
@@ -151,6 +155,32 @@ public class NeuralNetwork {
 
     private static double sigmoid(double sum) {
         return 1.0 / (1.0 + Math.exp(-sum));
+    }
+
+    public void printModel() {
+        System.out.println("weightsInputHidden:");
+        for (int i = 0; i < weightsInputHidden.length; i++) {
+            for (int j = 0; j < weightsInputHidden[i].length; j++) {
+                System.out.printf("weightsInputHidden[%d][%d] = %.10f%n", i, j, weightsInputHidden[i][j]);
+            }
+        }
+
+        System.out.println("\nbiasHidden:");
+        for (int i = 0; i < biasHidden.length; i++) {
+            System.out.printf("biasHidden[%d] = %.10f%n", i, biasHidden[i]);
+        }
+
+        System.out.println("\nweightsHiddenOutput:");
+        for (int i = 0; i < weightsHiddenOutput.length; i++) {
+            for (int j = 0; j < weightsHiddenOutput[i].length; j++) {
+                System.out.printf("weightsHiddenOutput[%d][%d] = %.10f%n", i, j, weightsHiddenOutput[i][j]);
+            }
+        }
+
+        System.out.println("\nbiasOutput:");
+        for (int i = 0; i < biasOutput.length; i++) {
+            System.out.printf("biasOutput[%d] = %.10f%n", i, biasOutput[i]);
+        }
     }
 
 }

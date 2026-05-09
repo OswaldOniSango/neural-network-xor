@@ -1,22 +1,28 @@
 package com.oswaldo;
 
-import com.oswaldo.model.NeuralNetwork;
-import com.oswaldo.util.DataSet;
+import java.io.File;
+
+import static com.oswaldo.util.TrainModel.loadAndPredict;
+import static com.oswaldo.util.TrainModel.trainAndSaveModel;
 
 public class Main {
     public static void main(String[] args) {
-            NeuralNetwork nn = new NeuralNetwork(2, 2, 1);
+        String modelPath = "src/main/resources/model/xor-model.ser";
 
-            double[][] trainingInputs = DataSet.getXORInputs();
+        try {
+            File modelFile = new File(modelPath);
 
-            double[][] trainingOutputs = DataSet.getXOROutputs();
-
-            nn.train(trainingInputs, trainingOutputs, 10000, 0.1);
-
-            //test
-            for (int i = 0; i < trainingInputs.length; i++) {
-                double[] output = nn.predict(trainingInputs[i]);
-                System.out.printf("Input: %s, Output: %.4f%n", java.util.Arrays.toString(trainingInputs[i]), output[0]);
+            if (!modelFile.exists()) {
+                System.out.println("No existe modelo guardado. Se va a entrenar uno nuevo...");
+                trainAndSaveModel(modelPath);
+            } else {
+                System.out.println("Ya existe un modelo guardado. No se reentrena.");
             }
+
+            loadAndPredict(modelPath);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
